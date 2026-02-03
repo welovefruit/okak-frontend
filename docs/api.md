@@ -75,8 +75,16 @@
 
 | 상태코드 | 설명 |
 | --- | --- |
-| 400 | 요청값 누락 |
-| 401 | 인증 실패 |
+| 400 | provider 또는 providerToken 누락 |
+| 401 | OAuth 토큰이 유효하지 않음 |
+
+```json
+{
+	"success": false,
+	"data": null,
+	"message": "provider 또는 providerToken이 누락되었습니다."
+}
+```
 
 ---
 
@@ -89,16 +97,29 @@
 ```json
 {
 	"success":true,
-	"data":{
-		"id":1,
-		"nickname":"barfly"
-		"email":"blabla@google.com"
-		"profileUrl":"https://~"
+	"data": {
+		"id": 1,
+		"nickname": "barfly",
+		"email": "blabla@google.com",
+		"profileUrl": "https://~",
 		"tokenAmount": "token"
 	},
-	"message":""
+	"message": ""
 }
+```
 
+### ❗ Error
+
+| 상태코드 | 설명 |
+| --- | --- |
+| 401 | 인증 토큰이 없거나 만료됨 |
+
+```json
+{
+	"success": false,
+	"data": null,
+	"message": "인증이 필요합니다."
+}
 ```
 
 ---
@@ -113,7 +134,7 @@
 
 | 이름 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
-| type | string | X | alcohol / mixer /  glass / garnish / liqueur |
+| type | string | X | ALCOHOL / MIXER / GLASS / GARNISH / LIQUEUR |
 
 ---
 
@@ -123,15 +144,28 @@
 {
 	"success":true,
 	"data":[{
-			"id":1,
+			"id": 1,
 			"name": "Vodka",
-			"type": "alcohol" | "glass" | "liqueur" | "mixer" | "ganish" <- 웬만하면 대문자
-			"image_url":"", 필수~~
-			"abv":40 <- nullish
-	},...],
-	"message":""
+			"type": "ALCOHOL" | "GLASS" | "LIQUEUR" | "MIXER" | "GARNISH",
+			"imageUrl": "",
+			"abv": 40
+	}],
+	"message": ""
 }
+```
 
+### ❗ Error
+
+| 상태코드 | 설명 |
+| --- | --- |
+| 400 | 유효하지 않은 type 파라미터 |
+
+```json
+{
+	"success": false,
+	"data": null,
+	"message": "유효하지 않은 type입니다. (ALCOHOL, MIXER, GLASS, GARNISH, LIQUEUR)"
+}
 ```
 
 ---
@@ -159,11 +193,11 @@
 {
 	"success":true,
 	"data":[{
-		"id":1,
+		"id": 1,
 		"name": "Vodka",
-		"type": "alcohol" | "glass" | "liqueur" | "mixer" | "ganish" <- 웬만하면 대문자
-		"image_url":"", 필수~~
-		"abv":40 <- nullish
+		"type": "ALCOHOL" | "GLASS" | "LIQUEUR" | "MIXER" | "GARNISH",
+		"imageUrl": "",
+		"abv": 40
 	}...],
 	"message":""
 }
@@ -192,20 +226,19 @@
 ```json
 {
 	"success":true,
-	"data":[{
-			"id":1,
-			"name":"Mojito",
-	 
-			"abv":12
-			"ingredant": {
+	"data": [{
+			"id": 1,
+			"name": "Mojito",
+			"abv": 12,
+			"ingredient": {
 					"id": 1,
 					"name": "Vodka",
-					"comment": ""
-					"image_url": ""
-					"type": "alcohol" | "liqueur" | "mixer" | "ganish",
-					"subType": "Gin" | "Rum" | "Whiskey" | "Mocktail" | "Technique"
-			},
-		},
+					"comment": "",
+					"imageUrl": "",
+					"type": "ALCOHOL" | "LIQUEUR" | "MIXER" | "GARNISH",
+					"subType": "GIN" | "RUM" | "WHISKEY" | "MOCKTAIL" | "TECHNIQUE"
+			}
+		}
 	],
 	"message":""
 }
@@ -222,28 +255,24 @@
 
 ```json
 {
-"success":true,
-"data":[
-	{
-		"id":1,
-		"name":"Mojito",
-		
-		"comment" : "", // 마크다운
-		"image_url": "",
-		
-		"abv":12
-		"ingredent": {
-				"Type" : "alcohol" | "liqueur" | "mixer" | "ganish" | "glass"
-				"amount" : "50ml" - String
+"success": true,
+"data": {
+		"id": 1,
+		"name": "Mojito",
+		"comment": "",
+		"imageUrl": "",
+		"abv": 12,
+		"ingredient": {
+				"type": "ALCOHOL" | "LIQUEUR" | "MIXER" | "GARNISH" | "GLASS",
+				"amount": "50ml"
 		},
 		"equipment": {
-			  "glass" : "highball" | "머시기" | "저시기"
+			  "glass": "HIGHBALL" | "머시기" | "저시기"
 		},
 		"recipe": {
 				"main": ""
-		},	
+		}
 	},
-],
 "message":""
 }
 
@@ -261,12 +290,10 @@
 
 ```json
 {
-	"message":"단 술 추천해줘",
-	"image_url":"image url"
-	"useOwnedIngredients":true
+	"message": "단 술 추천해줘",
+	"imageUrl": "image url",
+	"useOwnedIngredients": true
 }
-
-session id 기반으로 메시지 보내기
 ```
 
 ---
@@ -324,8 +351,8 @@ session id 기반으로 메시지 보내기
 
 ```json
 {
-	"message":"재료에 맞는 레시피 추천해줘",
-	"image_url":"image url"
+	"message": "재료에 맞는 레시피 추천해줘",
+	"imageUrl": "image url"
 }
 ```
 
@@ -379,11 +406,11 @@ session id 기반으로 메시지 보내기
 
 ```json
 {
-	"type": "Gin" | "Rum" | "Whiskey" | "Mocktail" | "Technique" | "Discussion"
+	"type": "GIN" | "RUM" | "WHISKEY" | "MOCKTAIL" | "TECHNIQUE" | "DISCUSSION",
 	"title": "오늘 만든 칵테일",
 	"content": "맛있었어요",
 	"imageUrls": ["naver.com", "google.com"],
-	"created_at": "2026-01-03"
+	"createdAt": "2026-01-03"
 }
 
 ```
@@ -408,21 +435,19 @@ session id 기반으로 메시지 보내기
 ```json
 {
 "success":true,
-"data":[
-	{
-		"user" : {
+"data": [{
+		"user": {
 			"id": 123,
 			"profileUrl": "naver.com"
-		}
-		"type": "Gin" | "Rum" | "Whiskey" | "Mocktail" | "Technique" | "Discussion"
-    "title": "미드나잇 정글 버드",
-    "content": "다크 럼에 커피 리큐르를 더한 미드나잇 정글 버드입니다...",
-    "imageUrls": "",
-    "created_at": "2026-01-03"
-    "like": 154
-    "comment": 21
-	},
-],
+		},
+		"type": "GIN" | "RUM" | "WHISKEY" | "MOCKTAIL" | "TECHNIQUE" | "DISCUSSION",
+		"title": "미드나잇 정글 버드",
+		"content": "다크 럼에 커피 리큐르를 더한 미드나잇 정글 버드입니다...",
+		"imageUrls": [],
+		"createdAt": "2026-01-03",
+		"like": 154,
+		"comment": 21
+	}],
 "message":""
 }
 
@@ -432,35 +457,33 @@ session id 기반으로 메시지 보내기
 
 ## 6️⃣ 게시글 상세
 
-### `GET /api/posts/{userId}`
+### `GET /api/posts/{postId}`
 
 ### 🔹 Response (200)
 
 ```json
 {
-"success":true,
-"data":[
-	{
-		"userId": "럼러버"
-		"type": "Gin" | "Rum" | "Whiskey" | "Mocktail" | "Technique" | "Discussion"
-    "title": "미드나잇 정글 버드",
-    "contentMid": "다크 럼에 커피 리큐르를 더한 미드나잇 정글 버드입니다...",
-    "contentSub": "위스키에 메이플 시럽과 오렌지 비터를 활용한 제 시그니처 칵테일입니다. 스모키한 위스키와 메이플의 달콤함이 정말 환상적으로 어울려요.",
-    "imageUrls": "",
-    "tagIds": [1,2] - Max5
-    "created_at": "2026-01-03 09:00"
-    "like": 154
-    "comment": {
-		    "userId": {
-			    "id": 123,
-			    "profileUrl": "naver.com",
-			    "nickname": "고무장갑맨"
-		    },
-		    "created_at": "2026-01-07"
-		    "content": "정말 멋진 레시피네요! 저도 한번 시도해봐야겠어요"
-    }
+"success": true,
+"data": {
+		"userId": "럼러버",
+		"type": "GIN" | "RUM" | "WHISKEY" | "MOCKTAIL" | "TECHNIQUE" | "DISCUSSION",
+		"title": "미드나잇 정글 버드",
+		"contentMid": "다크 럼에 커피 리큐르를 더한 미드나잇 정글 버드입니다...",
+		"contentSub": "위스키에 메이플 시럽과 오렌지 비터를 활용한 제 시그니처 칵테일입니다. 스모키한 위스키와 메이플의 달콤함이 정말 환상적으로 어울려요.",
+		"imageUrls": [],
+		"tagIds": [1, 2],
+		"createdAt": "2026-01-03 09:00",
+		"like": 154,
+		"comment": {
+			"user": {
+				"id": 123,
+				"profileUrl": "naver.com",
+				"nickname": "고무장갑맨"
+			},
+			"createdAt": "2026-01-07",
+			"content": "정말 멋진 레시피네요! 저도 한번 시도해봐야겠어요"
+		}
 	},
-],
 "message":""
 }
 
@@ -476,8 +499,7 @@ session id 기반으로 메시지 보내기
 
 ```json
 {
-		"content": "메이플 시럽 대신 꿀을 사용해도 될까요",
-		"created_at": "2026-01-07" //이건 요청 바디에는 필요 없을듯
+	"content": "메이플 시럽 대신 꿀을 사용해도 될까요"
 }
 
 ```

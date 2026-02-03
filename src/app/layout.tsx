@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { QueryProvider } from '@/lib/query-provider';
 import { AppProvider } from '@/lib/context';
 import { Toaster } from '@/components/ui/sonner';
 import '@/styles/globals.css';
@@ -16,10 +17,12 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
-        <AppProvider>
-          {children}
-          <Toaster />
-        </AppProvider>
+        <QueryProvider>
+          <AppProvider>
+            {children}
+            <Toaster />
+          </AppProvider>
+        </QueryProvider>
       </body>
     </html>
   );
